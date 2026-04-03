@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Product Showcase</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: #0a0f1c;
+  overflow: hidden;
+}
+
+/* Glow Background */
+body::after {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,123,255,0.25), transparent);
+  filter: blur(120px);
+  z-index: -1;
+}
+
+/* Heading */
+h1 {
+  color: white;
+  margin-bottom: 30px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  perspective: 1200px;
+}
+
+.slider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  animation: rotate 20s infinite linear;
+}
+
+.card {
+  position: absolute;
+  width: 240px;
+  height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.5s;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+}
+
+/* 3D Positions */
+.card:nth-child(1) { transform: rotateY(0deg) translateZ(400px); }
+.card:nth-child(2) { transform: rotateY(45deg) translateZ(400px); }
+.card:nth-child(3) { transform: rotateY(90deg) translateZ(400px); }
+.card:nth-child(4) { transform: rotateY(135deg) translateZ(400px); }
+.card:nth-child(5) { transform: rotateY(180deg) translateZ(400px); }
+.card:nth-child(6) { transform: rotateY(225deg) translateZ(400px); }
+.card:nth-child(7) { transform: rotateY(270deg) translateZ(400px); }
+.card:nth-child(8) { transform: rotateY(315deg) translateZ(400px); }
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay Text */
+.overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 12px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Hover Focus */
+.card:hover {
+  transform: scale(1.12) translateZ(450px) !important;
+  z-index: 10;
+}
+
+/* Blur Others */
+.slider:hover .card:not(:hover) {
+  filter: blur(2px) brightness(0.6);
+}
+
+/* Rotation */
+@keyframes rotate {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* Pause on Hover */
+.container:hover .slider {
+  animation-play-state: paused;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Featured Tech Showcase</h1>
+
+<div class="container">
+  <div class="slider">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+      <div class="overlay">MacBook UI</div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+      <div class="overlay">Code Editor</div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+      <div class="overlay">Tech Workspace</div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+      <div class="overlay">Development Team</div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1481277542470-605612bd2d61">
+      <div class="overlay">UI Design</div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
+      <div class="overlay">Software Project</div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+      <div class="overlay">Workspace</div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+      <div class="overlay">AI Technology</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
